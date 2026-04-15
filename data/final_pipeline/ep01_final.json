@@ -1,0 +1,203 @@
+{
+  "episode_id": 1,
+  "instruction": "put small spoon from basket to tray",
+  "n_frames": 28,
+  "pcd_pipeline": {
+    "grounding_model": "IDEA-Research/grounding-dino-base",
+    "segmentation_model": "facebook/sam2-hiera-base-plus",
+    "depth_model": "apple/DepthPro-hf",
+    "post_process": "OpenCV joint bilateral filter (RGB-guided, mask-restricted)",
+    "view": "image_0 overhead (single-view, no fusion)",
+    "coordinate_frame": "camera frame (Depth Pro predicted intrinsics)"
+  },
+  "segments": [
+    {
+      "sub_instruction": "reach for the small spoon in the basket",
+      "t_start": 0,
+      "t_end": 6,
+      "primitives": [
+        "stop",
+        "move down",
+        "stop",
+        "stop",
+        "move down",
+        "move down",
+        "close gripper"
+      ],
+      "goal_image": "frame_0006.png",
+      "pcd_extraction": {
+        "method": "GroundingDINO-base → SAM2-base-plus → Depth Pro (Apple) → JBF → back-project",
+        "view_used": "image_0 (overhead, 256x256)",
+        "object_query": "small spoon",
+        "bbox": [
+          135.13653564453125,
+          112.86125946044922,
+          168.17218017578125,
+          186.352294921875
+        ],
+        "detection_score": 0.5240914821624756,
+        "mask_pixels": 796,
+        "estimated_fov_deg": 46.25032043457031,
+        "estimated_focal_px": 299.7270202636719,
+        "depth_range_full_image_m": [
+          0.6282511353492737,
+          1.5076075792312622
+        ],
+        "pcd_points": 796
+      },
+      "pcd_file_raw": "goal_pcds/sub1_t006_raw.npy",
+      "pcd_file_jbf": "goal_pcds/sub1_t006_jbf.npy",
+      "stage_viz": "pipeline_stage_viz/seg1_pipeline.png",
+      "pcd_viz": "pcd_visualizations/seg1_depthpro.png"
+    },
+    {
+      "sub_instruction": "grasp the small spoon with the gripper",
+      "t_start": 7,
+      "t_end": 11,
+      "primitives": [
+        "close gripper",
+        "close gripper",
+        "close gripper",
+        "move up, close gripper",
+        "move up, close gripper"
+      ],
+      "goal_image": "frame_0011.png",
+      "pcd_extraction": {
+        "method": "GroundingDINO-base → SAM2-base-plus → Depth Pro (Apple) → JBF → back-project",
+        "view_used": "image_0 (overhead, 256x256)",
+        "object_query": "small spoon",
+        "bbox": [
+          134.80491638183594,
+          112.81005859375,
+          168.2134246826172,
+          186.2547607421875
+        ],
+        "detection_score": 0.5371659398078918,
+        "mask_pixels": 815,
+        "estimated_fov_deg": 49.00116729736328,
+        "estimated_focal_px": 280.86279296875,
+        "depth_range_full_image_m": [
+          0.5440903306007385,
+          1.5271378755569458
+        ],
+        "pcd_points": 815
+      },
+      "pcd_file_raw": "goal_pcds/sub2_t011_raw.npy",
+      "pcd_file_jbf": "goal_pcds/sub2_t011_jbf.npy",
+      "stage_viz": "pipeline_stage_viz/seg2_pipeline.png",
+      "pcd_viz": "pcd_visualizations/seg2_depthpro.png"
+    },
+    {
+      "sub_instruction": "lift the small spoon upwards",
+      "t_start": 12,
+      "t_end": 15,
+      "primitives": [
+        "move up, close gripper",
+        "move up, close gripper",
+        "move right up, close gripper",
+        "move forward right, tilt down, close gripper"
+      ],
+      "goal_image": "frame_0015.png",
+      "pcd_extraction": {
+        "method": "GroundingDINO-base → SAM2-base-plus → Depth Pro (Apple) → JBF → back-project",
+        "view_used": "image_0 (overhead, 256x256)",
+        "object_query": "small spoon",
+        "bbox": [
+          133.8358154296875,
+          112.85018920898438,
+          168.19125366210938,
+          185.51882934570312
+        ],
+        "detection_score": 0.4941643476486206,
+        "mask_pixels": 843,
+        "estimated_fov_deg": 46.458946228027344,
+        "estimated_focal_px": 298.22259521484375,
+        "depth_range_full_image_m": [
+          0.5598507523536682,
+          1.7384289503097534
+        ],
+        "pcd_points": 843
+      },
+      "pcd_file_raw": "goal_pcds/sub3_t015_raw.npy",
+      "pcd_file_jbf": "goal_pcds/sub3_t015_jbf.npy",
+      "stage_viz": "pipeline_stage_viz/seg3_pipeline.png",
+      "pcd_viz": "pcd_visualizations/seg3_depthpro.png"
+    },
+    {
+      "sub_instruction": "transport the small spoon towards the tray",
+      "t_start": 16,
+      "t_end": 23,
+      "primitives": [
+        "move forward right, tilt down",
+        "move forward right, tilt down",
+        "move right",
+        "move down",
+        "move down",
+        "move down",
+        "move down",
+        "move down, open gripper"
+      ],
+      "goal_image": "frame_0023.png",
+      "pcd_extraction": {
+        "method": "GroundingDINO-base → SAM2-base-plus → Depth Pro (Apple) → JBF → back-project",
+        "view_used": "image_0 (overhead, 256x256)",
+        "object_query": "small spoon",
+        "bbox": [
+          134.89906311035156,
+          112.88153076171875,
+          168.37767028808594,
+          186.2884521484375
+        ],
+        "detection_score": 0.5477970242500305,
+        "mask_pixels": 844,
+        "estimated_fov_deg": 50.05699920654297,
+        "estimated_focal_px": 274.1407775878906,
+        "depth_range_full_image_m": [
+          0.5820426344871521,
+          1.513695478439331
+        ],
+        "pcd_points": 844
+      },
+      "pcd_file_raw": "goal_pcds/sub4_t023_raw.npy",
+      "pcd_file_jbf": "goal_pcds/sub4_t023_jbf.npy",
+      "stage_viz": "pipeline_stage_viz/seg4_pipeline.png",
+      "pcd_viz": "pcd_visualizations/seg4_depthpro.png"
+    },
+    {
+      "sub_instruction": "lower the small spoon onto the tray",
+      "t_start": 24,
+      "t_end": 27,
+      "primitives": [
+        "open gripper",
+        "open gripper",
+        "open gripper",
+        "open gripper"
+      ],
+      "goal_image": "frame_0027.png",
+      "pcd_extraction": {
+        "method": "GroundingDINO-base → SAM2-base-plus → Depth Pro (Apple) → JBF → back-project",
+        "view_used": "image_0 (overhead, 256x256)",
+        "object_query": "small spoon",
+        "bbox": [
+          129.5377197265625,
+          117.75193786621094,
+          160.84088134765625,
+          183.1537322998047
+        ],
+        "detection_score": 0.4080086052417755,
+        "mask_pixels": 607,
+        "estimated_fov_deg": 52.03609085083008,
+        "estimated_focal_px": 262.229248046875,
+        "depth_range_full_image_m": [
+          0.418008416891098,
+          1.5366331338882446
+        ],
+        "pcd_points": 607
+      },
+      "pcd_file_raw": "goal_pcds/sub5_t027_raw.npy",
+      "pcd_file_jbf": "goal_pcds/sub5_t027_jbf.npy",
+      "stage_viz": "pipeline_stage_viz/seg5_pipeline.png",
+      "pcd_viz": "pcd_visualizations/seg5_depthpro.png"
+    }
+  ]
+}

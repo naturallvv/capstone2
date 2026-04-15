@@ -1,0 +1,103 @@
+# Tokenizer
+tokenizer:
+  _component_: torchtune.models.llama3.llama3_tokenizer
+  path: ./llama-3-models/Llama3.2-1B-Instruct/original/tokenizer.model
+  max_seq_len: null
+
+# Dataset
+dataset:
+  _component_: dataset.threed_mllm_dataset
+  task_type: "I+T-T+I+3"
+  dataset_name: "BridgeSubgoal"
+  text_source: ./robot_spatial_data/bridge_spoon_end_to_end_vq_kyvo_autoreg_smoke/kyvo_pretokenized_vq/text_source.json
+  image_source: ./robot_spatial_data/bridge_spoon_end_to_end_vq_kyvo_autoreg_smoke/kyvo_pretokenized_vq/image_source.json
+  three_d_source: null
+  text_target: ./robot_spatial_data/bridge_spoon_end_to_end_vq_kyvo_autoreg_smoke/kyvo_pretokenized_vq/text_target.json
+  image_target: ./robot_spatial_data/bridge_spoon_end_to_end_vq_kyvo_autoreg_smoke/kyvo_pretokenized_vq/image_target.json
+  three_d_target: ./robot_spatial_data/bridge_spoon_end_to_end_vq_kyvo_autoreg_smoke/kyvo_pretokenized_vq/three_d_target.json
+  image_token_offset: 129471
+  no_loss_on_input: True
+  reorder_image_tokens: False
+  load_text_source: True
+  load_image_source: True
+  load_three_d_source: False
+  load_text_target: True
+  load_image_target: True
+  load_three_d_target: True
+  drop_last: False
+
+seed: 11
+shuffle: True
+output_start_token_id: 129470
+
+# Model Arguments
+model:
+  _component_: models.llama3_2_1b_bridge_subgoal_robot_vq
+  freeze_llama3_token_embeddings: True
+
+# This config is ready for the full KYVO/Llama path once the 1B checkpoint exists.
+# At the moment this repo has the tokenizer only, not consolidated.00.pth.
+start_from_original_llama3: True
+train_from_scratch: False
+
+checkpointer:
+  _component_: checkpointer.FullModelMetaCheckpointer3D
+  checkpoint_dir: ./llama-3-models/Llama3.2-1B-Instruct/
+  checkpoint_files: [
+    consolidated.00.pth
+  ]
+  recipe_checkpoint: null
+  output_dir: ./checkpoints/bridge-subgoal/full-smoke/
+  model_type: LLAMA3_2
+  convert_weights_type: 3d
+resume_from_checkpoint: False
+
+# Fine-tuning arguments
+batch_size: 1
+epochs: 1
+optimizer:
+  _component_: torch.optim.AdamW
+  lr: 1e-4
+loss:
+  _component_: torch.nn.CrossEntropyLoss
+  reduction: none
+
+weight_first_positions: 0
+weight_first_positions_with_weight: 1.0
+max_steps_per_epoch: 1
+gradient_accumulation_steps: 1
+optimizer_in_bwd: False
+compile: False
+
+# Training environment
+device: cuda
+
+# Memory management
+enable_activation_checkpointing: False
+
+# Reduced precision
+dtype: bf16
+
+# Logging
+metric_logger:
+  _component_: torchtune.training.metric_logging.DiskLogger
+  log_dir: ${output_dir}
+output_dir: ./checkpoints/bridge-subgoal/full-smoke/
+log_every_n_steps: 1
+log_peak_memory_stats: False
+
+# Profiler disabled
+profiler:
+  _component_: torchtune.training.setup_torch_profiler
+  enabled: False
+  output_dir: ${output_dir}/profiling_outputs
+  cpu: True
+  cuda: True
+  profile_memory: True
+  with_stack: False
+  record_shapes: True
+  with_flops: False
+  wait_steps: 1
+  warmup_steps: 2
+  active_steps: 1
+  num_cycles: 1

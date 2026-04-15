@@ -1,0 +1,9 @@
+```json
+[
+  {"sub_instruction": "reach for the small spoon in the basket", "t_start": 0, "t_end": 6},
+  {"sub_instruction": "grasp the small spoon with the gripper", "t_start": 6, "t_end": 11},
+  {"sub_instruction": "lift the small spoon upwards", "t_start": 11, "t_end": 15},
+  {"sub_instruction": "transport the small spoon towards the tray", "t_start": 15, "t_end": 23},
+  {"sub_instruction": "lower the small spoon onto the tray", "t_start": 23, "t_end": 27}
+]
+```

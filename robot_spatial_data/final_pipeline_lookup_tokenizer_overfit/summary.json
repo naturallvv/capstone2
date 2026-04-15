@@ -1,0 +1,24 @@
+{
+  "verdict": "lookup-tokenizer end-to-end overfit completed",
+  "limitation": "This uses single-sample lookup tokenizers, not production VQGAN/VQ-VAE tokenizers. Use only as an architecture wiring sanity check.",
+  "sample_id": "ep0001_sub01_t0000_to_t0006",
+  "ar_exact_match": {
+    "matched": 1291,
+    "total": 1291,
+    "ratio": 1.0
+  },
+  "train_last": {
+    "step": 10,
+    "loss": 0.7452057600021362,
+    "token_acc": 0.999367892742157
+  },
+  "image_patch_codebook_size": 512,
+  "pcds_point_codebook_size": 796,
+  "target_sub_instruction": "reach for the small spoon in the basket",
+  "generated_sub_instruction": "reach for the small spoon in the basket",
+  "outputs": {
+    "preview": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_lookup_tokenizer_overfit\\lookup_overfit_end_to_end_preview.png",
+    "generated_image": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_lookup_tokenizer_overfit\\lookup_overfit_generated_subgoal_image.png",
+    "generated_pcds": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_lookup_tokenizer_overfit\\lookup_overfit_generated_subgoal_pcds.npy"
+  }
+}

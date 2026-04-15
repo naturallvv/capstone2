@@ -1,0 +1,376 @@
+{
+  "verdict": "end-to-end tokenizer + KYVO smoke completed",
+  "limitation": "Demo 데이터 5개 subgoal만 사용했으므로 품질 평가는 불가능하고, 실행/형식 검증용입니다.",
+  "source_episode_dir": "C:\\Users\\wq188\\Desktop\\캡스톤2\\data\\data\\sample_ep01_spoon",
+  "limitation_readable": "Demo data has only 5 subgoals, so this is for execution and format validation rather than quality evaluation.",
+  "source_processed_episode_dir": "C:\\Users\\wq188\\Desktop\\캡스톤2\\data\\data\\processed\\bridge_subset_3d\\episode_000001",
+  "source_layout": "final_pipeline",
+  "final_pipeline_dir": "C:\\Users\\wq188\\Desktop\\캡스톤2\\data\\final_pipeline",
+  "pcd_variant": "jbf",
+  "output_dir": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke",
+  "num_samples": 5,
+  "text_tokenizer": {
+    "mode": "llama",
+    "tokenizer_path": "C:\\Users\\wq188\\Desktop\\캡스톤2\\llama-3-models\\Llama3.2-1B-Instruct\\original\\tokenizer.model",
+    "note": "Using the real Llama 3 tokenizer for text source/target tokens."
+  },
+  "image_vqvae": {
+    "checkpoint": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\image_vqvae_checkpoint.pt",
+    "codebook": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\image_vqvae_codebook.npy",
+    "preview": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\image_vqvae_reconstruction.png",
+    "tokens_shape_per_image": [
+      16,
+      16
+    ],
+    "final_loss": {
+      "epoch": 10,
+      "loss": 0.05823333188891411,
+      "recon_loss": 0.058217961341142654
+    },
+    "train_log": [
+      {
+        "epoch": 1,
+        "loss": 0.05888945981860161,
+        "recon_loss": 0.05845534801483154
+      },
+      {
+        "epoch": 2,
+        "loss": 0.07171615213155746,
+        "recon_loss": 0.05838237702846527
+      },
+      {
+        "epoch": 3,
+        "loss": 0.05839347094297409,
+        "recon_loss": 0.058318328112363815
+      },
+      {
+        "epoch": 4,
+        "loss": 0.0583382323384285,
+        "recon_loss": 0.058270182460546494
+      },
+      {
+        "epoch": 5,
+        "loss": 0.058308422565460205,
+        "recon_loss": 0.058252833783626556
+      },
+      {
+        "epoch": 6,
+        "loss": 0.0582774356007576,
+        "recon_loss": 0.05824390426278114
+      },
+      {
+        "epoch": 7,
+        "loss": 0.058259885758161545,
+        "recon_loss": 0.05823080241680145
+      },
+      {
+        "epoch": 8,
+        "loss": 0.05823930352926254,
+        "recon_loss": 0.05822295323014259
+      },
+      {
+        "epoch": 9,
+        "loss": 0.05823061987757683,
+        "recon_loss": 0.05822043865919113
+      },
+      {
+        "epoch": 10,
+        "loss": 0.05823333188891411,
+        "recon_loss": 0.058217961341142654
+      }
+    ]
+  },
+  "pcds_vqvae": {
+    "checkpoint": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\pcds_vqvae_checkpoint.pt",
+    "codebook": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\pcds_vqvae_codebook.npy",
+    "preview": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\pcds_vqvae_reconstruction.png",
+    "tokens_shape_per_pcds": [
+      1024
+    ],
+    "xyz_min": [
+      0.011178792454302311,
+      -0.05401138216257095,
+      0.7047080397605896
+    ],
+    "xyz_max": [
+      0.13924816250801086,
+      0.171707883477211,
+      1.0738276243209839
+    ],
+    "final_loss": {
+      "epoch": 20,
+      "loss": 0.3802001178264618,
+      "recon_loss": 0.10877107828855515
+    },
+    "train_log": [
+      {
+        "epoch": 1,
+        "loss": 0.2618139982223511,
+        "recon_loss": 0.22267945110797882
+      },
+      {
+        "epoch": 2,
+        "loss": 0.2521514296531677,
+        "recon_loss": 0.21613755822181702
+      },
+      {
+        "epoch": 3,
+        "loss": 0.2445424199104309,
+        "recon_loss": 0.20967569947242737
+      },
+      {
+        "epoch": 4,
+        "loss": 0.23893137276172638,
+        "recon_loss": 0.20326709747314453
+      },
+      {
+        "epoch": 5,
+        "loss": 0.23541438579559326,
+        "recon_loss": 0.19705413281917572
+      },
+      {
+        "epoch": 6,
+        "loss": 0.23293644189834595,
+        "recon_loss": 0.1909203827381134
+      },
+      {
+        "epoch": 7,
+        "loss": 0.2319662868976593,
+        "recon_loss": 0.18479137122631073
+      },
+      {
+        "epoch": 8,
+        "loss": 0.23258531093597412,
+        "recon_loss": 0.1786649376153946
+      },
+      {
+        "epoch": 9,
+        "loss": 0.2348356544971466,
+        "recon_loss": 0.17254528403282166
+      },
+      {
+        "epoch": 10,
+        "loss": 0.23875311017036438,
+        "recon_loss": 0.1664397418498993
+      },
+      {
+        "epoch": 11,
+        "loss": 0.24437996745109558,
+        "recon_loss": 0.1603594273328781
+      },
+      {
+        "epoch": 12,
+        "loss": 0.25176680088043213,
+        "recon_loss": 0.15431740880012512
+      },
+      {
+        "epoch": 13,
+        "loss": 0.2609701156616211,
+        "recon_loss": 0.14832663536071777
+      },
+      {
+        "epoch": 14,
+        "loss": 0.2720464766025543,
+        "recon_loss": 0.1423989087343216
+      },
+      {
+        "epoch": 15,
+        "loss": 0.2850494980812073,
+        "recon_loss": 0.1365448534488678
+      },
+      {
+        "epoch": 16,
+        "loss": 0.30002686381340027,
+        "recon_loss": 0.13077425956726074
+      },
+      {
+        "epoch": 17,
+        "loss": 0.31701940298080444,
+        "recon_loss": 0.12509657442569733
+      },
+      {
+        "epoch": 18,
+        "loss": 0.33606064319610596,
+        "recon_loss": 0.11952118575572968
+      },
+      {
+        "epoch": 19,
+        "loss": 0.3571840822696686,
+        "recon_loss": 0.1140657588839531
+      },
+      {
+        "epoch": 20,
+        "loss": 0.3802001178264618,
+        "recon_loss": 0.10877107828855515
+      }
+    ]
+  },
+  "kyvo_pretokenized": {
+    "dir": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\kyvo_pretokenized_vq",
+    "files": {
+      "text_source": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\kyvo_pretokenized_vq\\text_source.json",
+      "text_target": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\kyvo_pretokenized_vq\\text_target.json",
+      "image_source": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\kyvo_pretokenized_vq\\image_source.json",
+      "image_target": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\kyvo_pretokenized_vq\\image_target.json",
+      "three_d_target": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\kyvo_pretokenized_vq\\three_d_target.json"
+    },
+    "manifest": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\kyvo_pretokenized_vq\\manifest.jsonl",
+    "num_samples": 5,
+    "first_sample": {
+      "sample_id": "ep0001_sub01_t0000_to_t0006",
+      "main_instruction": "put small spoon from basket to tray",
+      "previous_sub_instruction": "<NO_SUB_INSTRUCTION>",
+      "target_sub_instruction": "reach for the small spoon in the basket",
+      "current_image": "data\\final_pipeline\\frames\\frame_0000.png",
+      "subgoal_image": "data\\final_pipeline\\frames\\frame_0006.png",
+      "subgoal_pcds": "data\\final_pipeline\\goal_pcds\\sub1_t006_jbf.npy",
+      "pcd_variant": "jbf",
+      "pcd_extraction": "{'method': 'GroundingDINO-base → SAM2-base-plus → Depth Pro (Apple) → JBF → back-project', 'view_used': 'image_0 (overhead, 256x256)', 'object_query': 'small spoon', 'bbox': [135.13653564453125, 112.86125946044922, 168.17218017578125, 186.352294921875], 'detection_score': 0.5240914821624756, 'mask_pixels': 796, 'estimated_fov_deg': 46.25032043457031, 'estimated_focal_px': 299.7270202636719, 'depth_range_full_image_m': [0.6282511353492737, 1.5076075792312622], 'pcd_points': 796}"
+    },
+    "text_tokenizer": {
+      "mode": "llama",
+      "tokenizer_path": "C:\\Users\\wq188\\Desktop\\캡스톤2\\llama-3-models\\Llama3.2-1B-Instruct\\original\\tokenizer.model",
+      "note": "Using the real Llama 3 tokenizer for text source/target tokens."
+    }
+  },
+  "kyvo_train": {
+    "checkpoint": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\tiny_kyvo_vq_full_smoke.pt",
+    "train_log": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\kyvo_train_log.jsonl",
+    "format_preview": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\kyvo_output_format_preview.json",
+    "dataset_len": 5,
+    "trained_batch_size": 1,
+    "batch_tokens_shape": [
+      1,
+      1583
+    ],
+    "logits_shape": [
+      1,
+      1583,
+      129535
+    ],
+    "output_vocab_size": 129535,
+    "final_step": {
+      "step": 3,
+      "loss": 10.532487869262695,
+      "token_acc": 0.0
+    },
+    "input_layout": "BOS + BOIMG + current_image_tokens + EOIMG + main/previous_sub_text + OUTSEP",
+    "target_layout": "next_sub_text + BOIMG + subgoal_image_tokens + EOIMG + subgoal_pcds_tokens + EOS"
+  },
+  "kyvo_autoregressive_inference": {
+    "mode": "prefix_only_constrained_autoregressive",
+    "uses_target_tokens_as_input": false,
+    "limitation": "Tiny model and 5 demo samples only; quality is not meaningful. Token ranges are constrained per output section for decodable multimodal output.",
+    "sample_id": "ep0001_sub01_t0000_to_t0006",
+    "target_sub_instruction": "reach for the small spoon in the basket",
+    "predicted_sub_instruction": " Major discontent skon opposesNASDAQ Arena overallhalbCount makeup approximation FBIatty pope 】usuarios",
+    "generated_token_counts": {
+      "text": 16,
+      "image": 256,
+      "pcds": 1024,
+      "total_new_tokens_including_forced_delimiters": 1299
+    },
+    "text_tokenizer": {
+      "mode": "llama",
+      "tokenizer_path": "C:\\Users\\wq188\\Desktop\\캡스톤2\\llama-3-models\\Llama3.2-1B-Instruct\\original\\tokenizer.model",
+      "note": "Using the real Llama 3 tokenizer for text source/target tokens."
+    },
+    "expected_token_counts": {
+      "image": 256,
+      "pcds": 1024
+    },
+    "forced_events": [
+      "BOIMG forced after gen_text_max_tokens",
+      "EOIMG inserted after fixed image token length",
+      "EOS inserted after fixed PCDS token length"
+    ],
+    "generated_sub_instruction_txt": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\generated_sub_instruction_autoregressive.txt",
+    "generated_subgoal_image": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\generated_subgoal_image_autoregressive.png",
+    "generated_subgoal_pcds": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\generated_subgoal_pcds_autoregressive.npy",
+    "preview": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\kyvo_autoregressive_inference_preview.png",
+    "result_json": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\kyvo_autoregressive_inference_result.json",
+    "first_80_generated_tokens_after_prefix": [
+      17559,
+      91222,
+      114844,
+      76312,
+      88611,
+      28145,
+      8244,
+      50762,
+      2568,
+      27649,
+      57304,
+      14160,
+      23758,
+      64372,
+      105147,
+      50744,
+      129466,
+      129504,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519,
+      129519
+    ]
+  },
+  "io_preview": "C:\\Users\\wq188\\Desktop\\캡스톤2\\robot_spatial_data\\final_pipeline_end_to_end_vq_kyvo_autoreg_smoke\\subgoal_io_tokenizer_preview.png"
+}

@@ -1,0 +1,69 @@
+# Python / cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environments
+.env
+.venv/
+venv/
+env/
+
+# Model checkpoints and downloaded weights
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+llama-3-models/
+checkpoints/
+kyvo-datasets-and-codebooks/
+
+# Papers and local reference PDFs
+*.pdf
+
+# Generated / heavy numeric artifacts
+*.npy
+*.npz
+
+# Ignore most generated spatial data by default.
+robot_spatial_data/**
+
+# Keep selected lightweight demo/result folders.
+!robot_spatial_data/final_pipeline_end_to_end_vq_kyvo_autoreg_smoke/
+!robot_spatial_data/final_pipeline_end_to_end_vq_kyvo_autoreg_smoke/*.json
+!robot_spatial_data/final_pipeline_end_to_end_vq_kyvo_autoreg_smoke/*.jsonl
+!robot_spatial_data/final_pipeline_end_to_end_vq_kyvo_autoreg_smoke/*.txt
+!robot_spatial_data/final_pipeline_end_to_end_vq_kyvo_autoreg_smoke/*.png
+
+!robot_spatial_data/final_pipeline_lookup_tokenizer_overfit/
+!robot_spatial_data/final_pipeline_lookup_tokenizer_overfit/*.json
+!robot_spatial_data/final_pipeline_lookup_tokenizer_overfit/*.jsonl
+!robot_spatial_data/final_pipeline_lookup_tokenizer_overfit/*.png
+
+!robot_spatial_data/final_pipeline_lookup_tokenizer_overfit_1epoch_strict/
+!robot_spatial_data/final_pipeline_lookup_tokenizer_overfit_1epoch_strict/*.json
+!robot_spatial_data/final_pipeline_lookup_tokenizer_overfit_1epoch_strict/*.jsonl
+
+# Keep final demo input data, but other raw datasets stay local unless explicitly forced.
+data/**
+!data/final_pipeline/
+!data/final_pipeline/**
+
+# Nested KYVO dependencies are large and should be fetched separately.
+kyvo/
+kyvo/taming-transformers/
+kyvo/torchtune/
+kyvo/checkpoints/
+kyvo/kyvo-datasets-and-codebooks/
+
+# Local visualization scratch folder
+시각화 결과/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
